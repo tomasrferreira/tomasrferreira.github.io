@@ -29,7 +29,8 @@ html:has(.caso[open]){overflow:hidden}
 .caso__fechar{width:46px;height:46px;background:var(--fundo)}
 
 /* ---- leitores de vídeo ---- */
-.leitores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.289fr);gap:clamp(12px,2vw,24px);align-items:start}
+/* o telemóvel (9:16) fica da altura do computador (16:9): 9/16 × 9/16 = .316 */
+.leitores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.316fr);gap:clamp(12px,2vw,24px);align-items:start}
 .leitor{margin:0}
 .leitor video{width:100%;height:auto;border-radius:12px;background:var(--janela);box-shadow:var(--sombra)}
 .leitor figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--tinta-3)}

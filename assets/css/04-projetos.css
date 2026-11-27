@@ -25,6 +25,7 @@
 
 .ecra{position:relative;display:block;overflow:hidden;background:var(--janela)}
 .ecra--16x10{aspect-ratio:16/10}
+.ecra--16x9{aspect-ratio:16/9}
 .ecra--4x3{aspect-ratio:4/3}
 /* telemóvel: como no Safari, o site começa abaixo da barra de estado
    (64 px a 480 de largura), para a ilha e os cantos não taparem a barra
