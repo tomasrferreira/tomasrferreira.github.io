@@ -1,0 +1,75 @@
+/* ============================================================
+   03 BARRA DO TOPO E ABERTURA
+   A barra (nome, navegação, língua, CV) e a abertura: o título,
+   o texto e o painel em C, cujos valores a laranja mudam a
+   língua e o tema da página. São a única cor do primeiro ecrã.
+   ============================================================ */
+
+/* ---- barra do topo ---- */
+.barra{
+  position:fixed;inset:0 0 auto;z-index:50;height:var(--topo-alt);
+  border-bottom:1px solid transparent;
+  transition:background-color .25s var(--ease),border-color .25s var(--ease);
+}
+.barra--fundo{background:var(--fundo);border-bottom-color:var(--linha)}
+.barra__in{height:100%;display:flex;align-items:center;gap:28px}
+.eu{margin-right:auto;font-family:var(--display);font-weight:800;font-size:var(--letra-3);letter-spacing:-.02em;white-space:nowrap}
+.eu:hover{color:var(--acento-texto)}
+
+.nav{display:flex;gap:4px}
+.nav a{position:relative;padding:8px 12px;font-size:var(--letra-1);font-weight:600;color:var(--tinta-2);transition:color .2s}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--tinta)}
+.nav a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--acento)}
+
+.barra__acoes{display:flex;align-items:center;gap:14px}
+.idioma{display:inline-flex;border:2px solid var(--tinta);border-radius:var(--raio);overflow:hidden}
+.idioma button{padding:3px 9px;border:0;background:transparent;font-size:var(--letra-1);font-weight:600;color:var(--tinta-2);transition:background-color .2s,color .2s}
+.idioma button:hover{color:var(--tinta)}
+.idioma button[aria-pressed="true"]{background:var(--tinta);color:var(--fundo)}
+.barra__cv{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:2px solid var(--tinta);border-radius:var(--raio);
+  font-size:var(--letra-1);font-weight:600;transition:background-color .2s,color .2s}
+.barra__cv svg{width:14px;height:14px}
+.barra__cv:hover{background:var(--tinta);color:var(--fundo)}
+.barra__menu{display:none;place-items:center;width:42px;height:42px;border:2px solid var(--tinta);border-radius:var(--raio);background:transparent}
+.barra__menu .menu-fechar,.barra--menu .barra__menu .menu-abrir{display:none}
+.barra--menu .barra__menu .menu-fechar{display:block}
+
+/* ---- abertura ---- */
+.abertura{padding-top:calc(var(--topo-alt) + clamp(48px,9vh,110px));padding-bottom:clamp(72px,10vh,120px)}
+.abertura__in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center}
+.abertura__in > *{min-width:0}
+
+h1{font-size:var(--letra-capa);font-weight:850;line-height:.9;letter-spacing:-.04em}
+.abertura__sub{margin-top:30px;max-width:31em;font-size:var(--letra-3);line-height:1.5;color:var(--tinta-2)}
+.abertura .acoes{margin-top:34px}
+.redes{margin-top:30px;display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;font-size:var(--letra-1);font-weight:600}
+.redes a{display:inline-flex;align-items:center;gap:5px;color:var(--tinta-2);transition:color .2s}
+.redes a svg{width:13px;height:13px}
+.redes a:hover{color:var(--acento-texto)}
+
+/* ---- painel em C: o código a tinta, os valores a laranja ---- */
+.painel{margin:0;justify-self:end;width:100%;max-width:560px}
+.painel__codigo{
+  margin:0;padding:24px 26px 22px;border:2px solid var(--tinta);border-radius:var(--raio-grande);background:var(--superficie);
+  font-family:var(--mono);font-size:var(--letra-1);line-height:1.95;color:var(--tinta);
+  overflow-x:auto;scrollbar-width:thin;white-space:normal;
+  transition:background-color .35s var(--ease);
+}
+.painel__codigo code{display:block;font:inherit;min-width:max-content}
+.painel__codigo .l{display:block;white-space:pre}
+
+/* os valores que se podem mudar: um botão com cara de valor */
+.valor{
+  display:inline-flex;align-items:center;gap:7px;padding:0 8px;margin:0 1px;vertical-align:baseline;
+  border:1.5px solid var(--acento);border-radius:5px;background:var(--acento-suave);
+  font-family:inherit;font-size:inherit;line-height:1.55;color:var(--acento-texto);
+  transition:background-color .15s,color .15s,translate .1s;
+}
+.valor::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;opacity:.75}
+.valor:hover{background:var(--acento);color:var(--acento-txt)}
+.valor:active{translate:0 1px}
+/* convite discreto: o primeiro valor pisca duas vezes quando a página abre */
+@media (prefers-reduced-motion:no-preference){
+  .valor--convite{animation:convite 1.6s 1.2s var(--ease) 2}
+}
+@keyframes convite{0%,100%{box-shadow:0 0 0 0 var(--acento-suave)}50%{box-shadow:0 0 0 6px var(--acento-suave)}}

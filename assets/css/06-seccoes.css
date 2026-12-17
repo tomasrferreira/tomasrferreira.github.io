@@ -1,0 +1,60 @@
+/* ============================================================
+   06 SECÇÕES
+   Sobre (texto, o que uso e onde, percurso), contacto, rodapé
+   e o aviso que aparece ao copiar o email.
+   ============================================================ */
+
+/* ---- sobre: o texto e, ao lado, o que uso e onde ---- */
+.sobre{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.sobre > *{min-width:0}
+.sobre__texto p{line-height:1.65;color:var(--tinta-2)}
+.sobre__texto p + p{margin-top:1em}
+.sobre__texto p:first-child{font-size:var(--letra-3);line-height:1.5;color:var(--tinta)}
+
+.usos{margin-top:22px;border-top:2px solid var(--tinta)}
+.usos > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--linha)}
+.usos dt{font-weight:650}
+.usos dd{margin:0;color:var(--tinta-2)}
+.usos__nota{margin-top:14px;font-size:var(--letra-1);color:var(--tinta-2)}
+
+.sobre__bloco{margin-top:clamp(56px,7vw,88px)}
+.percurso{margin-top:22px;max-width:860px;list-style:none;border-top:2px solid var(--tinta)}
+.percurso li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.percurso__ano{padding-top:1px;font-size:var(--letra-1);font-weight:600;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.percurso__o-que{font-weight:650}
+.percurso__onde{margin-top:2px;font-size:var(--letra-1);color:var(--tinta-2)}
+
+/* ---- contacto ---- */
+.contacto__texto{margin-top:20px;max-width:36em;font-size:var(--letra-3);line-height:1.5;color:var(--tinta-2)}
+.email{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.email__ligacao{font-family:var(--display);font-weight:800;font-size:var(--letra-5);line-height:1;letter-spacing:-.035em;
+  border-bottom:.08em solid var(--acento);padding-bottom:.04em;transition:color .2s}
+.email__ligacao:hover{color:var(--acento-texto)}
+.email__copiar{display:inline-grid;place-items:center;width:48px;height:48px;border:2px solid var(--tinta);border-radius:var(--raio);background:transparent;
+  transition:translate .15s,box-shadow .15s}
+.email__copiar:hover{translate:-2px -2px;box-shadow:2px 2px 0 var(--acento)}
+.email__copiar .copiado,.email__copiar--feito .copiar{display:none}
+.email__copiar--feito .copiado{display:block}
+
+.contactos{margin-top:48px;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--tinta)}
+.contactos a{display:flex;flex-direction:column;gap:2px;padding:16px 16px 18px 0;border-bottom:1px solid var(--linha);transition:color .2s}
+.contactos li + li a{padding-left:16px;border-left:1px solid var(--linha)}
+.contactos span{display:flex;align-items:center;gap:6px;font-weight:700}
+.contactos span svg{width:14px;height:14px;transition:translate .2s var(--ease-out)}
+.contactos small{font-family:var(--mono);font-size:var(--letra-1);color:var(--tinta-2)}
+.contactos a:hover{color:var(--acento-texto)}
+.contactos a:hover span svg{translate:2px -2px}
+
+/* ---- rodapé ---- */
+.rodape{padding-block:26px;border-top:1px solid var(--linha);font-size:var(--letra-1);color:var(--tinta-2)}
+.rodape__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px}
+.rodape__lema{font-weight:600;color:var(--tinta)}
+.rodape__topo{justify-self:end;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.rodape__topo svg{width:14px;height:14px}
+.rodape__topo:hover{color:var(--acento-texto)}
+
+/* ---- aviso (email copiado) ---- */
+.aviso{position:fixed;left:50%;bottom:24px;z-index:80;translate:-50% 16px;padding:12px 18px;border-radius:var(--raio);
+  background:var(--tinta);color:var(--fundo);font-weight:650;font-size:var(--letra-1);max-width:calc(100% - 32px);
+  opacity:0;pointer-events:none;transition:opacity .25s,translate .3s var(--ease-out)}
+.aviso--visivel{opacity:1;translate:-50% 0}

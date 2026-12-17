@@ -1,0 +1,71 @@
+/* ============================================================
+   07 CASOS DE ESTUDO
+   <dialog> com os vídeos completos, a ficha técnica e o que fiz.
+   As listas são linhas com traço, como no resto do site.
+   ============================================================ */
+
+.caso{
+  width:min(1080px,calc(100% - 32px));max-height:calc(100dvh - 40px);margin:auto;padding:0;
+  border:2px solid var(--tinta);border-radius:var(--raio-grande);background:var(--fundo);color:var(--tinta);overflow:hidden;
+}
+.caso::backdrop{background:var(--veu)}
+.caso[open]{animation:abre .35s var(--ease-out)}
+.caso[open]::backdrop{animation:esbate .3s var(--ease)}
+@keyframes abre{from{opacity:0;translate:0 14px}}
+@keyframes esbate{from{opacity:0}}
+.caso__in{max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,4vw,48px) clamp(28px,4vw,48px)}
+
+.caso__topo{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  padding:clamp(20px,3vw,32px) 0 18px;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.caso__topo h2{margin-top:8px;font-size:var(--letra-4)}
+.caso__fechar{display:grid;place-items:center;width:44px;height:44px;flex:none;border:2px solid var(--tinta);border-radius:var(--raio);background:transparent;
+  transition:background-color .2s,color .2s}
+.caso__fechar:hover{background:var(--tinta);color:var(--fundo)}
+
+.leitores{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.3fr);gap:16px;align-items:start}
+.leitor{margin:0}
+.leitor video{width:100%;height:auto;border:2px solid var(--tinta);border-radius:var(--raio);background:var(--janela)}
+.leitor figcaption{margin-top:8px;font-size:var(--letra-1);color:var(--tinta-2)}
+.leitor--jogo{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+
+.capitulos{list-style:none;display:grid;gap:4px}
+.capitulos button{width:100%;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:9px 10px;border:0;border-radius:var(--raio);background:transparent;
+  text-align:left;font-size:var(--letra-1);transition:background-color .2s}
+.capitulos button span:first-child{font-family:var(--mono);color:var(--tinta-2)}
+.capitulos button:hover{background:var(--fundo-2)}
+.capitulos button[aria-current="true"]{background:var(--acento-suave);box-shadow:inset 3px 0 0 var(--acento)}
+
+.ficha-tecnica{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--tinta)}
+.ficha-tecnica > div{padding:12px 14px 14px 0;border-bottom:1px solid var(--linha)}
+.ficha-tecnica > div + div{padding-left:14px;border-left:1px solid var(--linha)}
+.ficha-tecnica dt{font-size:var(--letra-1);color:var(--tinta-2)}
+.ficha-tecnica dd{margin:4px 0 0;font-size:var(--letra-1);font-weight:650}
+
+.caso__bloco{margin-top:44px;max-width:760px;scroll-margin-top:120px}
+.caso__bloco:has(.decisoes),.caso__bloco:has(.arq){max-width:none}
+.caso__bloco:focus{outline:none}
+.caso__bloco h3{font-size:var(--letra-3)}
+.caso__bloco > p{margin-top:10px;line-height:1.65;color:var(--tinta-2)}
+
+/* o que fiz e como: o nome à esquerda, a explicação à direita */
+.decisoes{margin-top:18px;list-style:none;border-top:2px solid var(--tinta)}
+.decisoes li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:6px 28px;padding:16px 0 18px;border-bottom:1px solid var(--linha)}
+.decisoes strong{font-weight:700}
+.decisoes span{line-height:1.6;color:var(--tinta-2)}
+/* o excerto de código a seguir à lista (máquina de estados do PvZ) */
+.caso__bloco .tabela-codigo{margin-top:22px;max-width:560px}
+
+/* como funciona: três camadas, de cima para baixo */
+.arq{margin-top:18px;list-style:none;display:grid;gap:16px}
+.arq__camada{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;
+  border:2px solid var(--tinta);border-radius:var(--raio-grande)}
+.arq__camada + .arq__camada::before{content:"↓";position:absolute;left:30px;top:-19px;padding:0 4px;background:var(--fundo);
+  font-size:var(--letra-1);line-height:1;color:var(--tinta-2)}
+.arq__camada--hw{background:var(--fundo-2)}
+.arq__nome{font-weight:700}
+.arq__camada ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.arq__camada li{padding:3px 9px;border-radius:4px;background:var(--fundo-2);font-size:var(--letra-1)}
+.arq__camada--hw li{background:var(--fundo)}
+.arq__texto{font-size:var(--letra-1);color:var(--tinta-2)}
+
+.caso__fim{margin-top:36px;display:flex}

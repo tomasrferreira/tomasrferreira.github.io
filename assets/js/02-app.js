@@ -1,7 +1,7 @@
 /* APP
-   Tema, menu, ficha da abertura, vídeos ao passar o cursor,
-   casos de estudo, lista dos outros projetos, competências,
-   copiar o email e o relógio de Vila do Conde. */
+   O painel em C (língua e tema), a barra e o menu, os vídeos dos
+   projetos, os casos de estudo e copiar o email. As peças que funcionam (planta, rondas, voos, SVG) estão em
+   03-brinquedos.js. */
 
 (function(){
   "use strict";
@@ -14,14 +14,18 @@
 
   var TEXTOS = {
     pt: {
-      temaEscuro: "Mudar para o tema escuro", temaClaro: "Mudar para o tema claro",
       menuAbrir: "Abrir o menu", menuFechar: "Fechar o menu",
-      copiado: "Email copiado", copiarFalhou: "Não foi possível copiar. O email é tomas.r.ferreira@hotmail.com"
+      copiado: "Email copiado", copiarFalhou: "Não foi possível copiar. O email é tomas.r.ferreira@hotmail.com",
+      claro: "CLARO", escuro: "ESCURO",
+      paraEscuro: "Mudar a página para o tema escuro", paraClaro: "Mudar a página para o tema claro",
+      paraOutraLingua: "Mudar a página para inglês"
     },
     en: {
-      temaEscuro: "Switch to dark theme", temaClaro: "Switch to light theme",
       menuAbrir: "Open menu", menuFechar: "Close menu",
-      copiado: "Email copied", copiarFalhou: "Couldn't copy the address. The email is tomas.r.ferreira@hotmail.com"
+      copiado: "Email copied", copiarFalhou: "Couldn't copy the address. The email is tomas.r.ferreira@hotmail.com",
+      claro: "LIGHT", escuro: "DARK",
+      paraEscuro: "Switch this page to the dark theme", paraClaro: "Switch this page to the light theme",
+      paraOutraLingua: "Switch this page to Portuguese"
     }
   };
   function lingua(){ return window.idioma ? window.idioma.atual() : "pt"; }
@@ -29,36 +33,54 @@
   function tocarSemErro(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
 
 
-  /* ---------- TEMA ----------
-     Troca com um círculo que nasce do botão (View Transitions),
-     onde o browser o permitir. */
-  var botaoTema = document.querySelector("[data-mudar-tema]");
+  /* ---------- O PAINEL EM C ----------
+     Os valores a laranja são botões: .lingua muda a língua do site
+     e .tema muda o tema. Há uma versão do código em cada língua
+     (data-so-idioma); os botões das duas estão sempre certos. */
   var metasCor = document.querySelectorAll('meta[name="theme-color"]');
 
-  function rotularTema(){
+  function rotularPainel(){
     var escuro = raiz.getAttribute("data-tema") === "escuro";
-    botaoTema.setAttribute("aria-label", t(escuro ? "temaClaro" : "temaEscuro"));
+    document.querySelectorAll('[data-mexe="tema"]').forEach(function(b){
+      var en = b.closest('[data-so-idioma="en"]') !== null;
+      var txt = TEXTOS[en ? "en" : "pt"];
+      b.textContent = escuro ? txt.escuro : txt.claro;
+      b.setAttribute("aria-label", (escuro ? txt.paraClaro : txt.paraEscuro));
+    });
+    document.querySelectorAll('[data-mexe="lingua"]').forEach(function(b){
+      var en = b.closest('[data-so-idioma="en"]') !== null;
+      b.setAttribute("aria-label", TEXTOS[en ? "en" : "pt"].paraOutraLingua);
+    });
   }
   function aplicarTema(tema, guardar){
     raiz.setAttribute("data-tema", tema);
     if (guardar){ try { localStorage.setItem("tf-tema", tema); } catch(e){} }
     var fundo = getComputedStyle(raiz).getPropertyValue("--fundo").trim();
     metasCor.forEach(function(m){ m.setAttribute("content", fundo); });
-    rotularTema();
+    rotularPainel();
   }
-  botaoTema.addEventListener("click", function(){
-    var novo = raiz.getAttribute("data-tema") === "escuro" ? "claro" : "escuro";
-    if (!document.startViewTransition || semMovimento.matches){ aplicarTema(novo, true); return; }
-    var r = botaoTema.getBoundingClientRect();
-    var x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    var transicao = document.startViewTransition(function(){ aplicarTema(novo, true); });
-    transicao.ready.then(function(){
-      raiz.animate(
-        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + raio + "px at " + x + "px " + y + "px)"] },
-        { duration: 700, easing: "cubic-bezier(.16,1,.3,1)", pseudoElement: "::view-transition-new(root)" }
-      );
-    }).catch(function(){});
+  /* o tema troca de uma vez, como a atribuição que o painel mostra */
+  function mudarTema(){
+    aplicarTema(raiz.getAttribute("data-tema") === "escuro" ? "claro" : "escuro", true);
+  }
+  function mudarLingua(nova, origem){
+    var tinhaFoco = origem && document.activeElement === origem;
+    if (window.idioma) window.idioma.mudar(nova, true);
+    /* quem usa o teclado continua no mesmo sítio, na outra versão do código */
+    if (tinhaFoco && origem.hasAttribute("data-mexe")){
+      var igual = document.querySelector('[data-so-idioma]:not([hidden]) [data-mexe="' + origem.getAttribute("data-mexe") + '"]');
+      if (igual) igual.focus();
+    }
+  }
+  document.querySelectorAll("[data-mexe]").forEach(function(b){
+    b.addEventListener("click", function(){
+      b.classList.remove("valor--convite");
+      if (b.getAttribute("data-mexe") === "tema") mudarTema();
+      else mudarLingua(lingua() === "en" ? "pt" : "en", b);
+    });
+  });
+  document.querySelectorAll("button[data-idioma]").forEach(function(b){
+    b.addEventListener("click", function(){ mudarLingua(b.getAttribute("data-idioma"), b); });
   });
   /* sem escolha guardada, acompanha o sistema */
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(e){
@@ -66,30 +88,22 @@
     try { guardado = localStorage.getItem("tf-tema"); } catch(err){}
     if (!guardado) aplicarTema(e.matches ? "escuro" : "claro", false);
   });
-
-
-  /* ---------- IDIOMA ---------- */
-  document.querySelectorAll("button[data-idioma]").forEach(function(b){
-    b.addEventListener("click", function(){
-      if (window.idioma) window.idioma.mudar(b.getAttribute("data-idioma"), true);
-    });
-  });
-  document.addEventListener("idioma", function(){ rotularTema(); rotularMenu(); relogio(); });
+  document.addEventListener("idioma", function(){ rotularPainel(); rotularMenu(); });
 
 
   /* ---------- BARRA DO TOPO E MENU ---------- */
-  var topo = document.querySelector("[data-topo]");
+  var barra = document.querySelector("[data-topo]");
   var botaoMenu = document.querySelector("[data-menu]");
   var nav = document.getElementById("nav");
 
-  function aoScroll(){ topo.classList.toggle("topo--fundo", window.scrollY > 8); }
+  function aoScroll(){ barra.classList.toggle("barra--fundo", window.scrollY > 8); }
   addEventListener("scroll", aoScroll, { passive: true });
   aoScroll();
 
-  function menuAberto(){ return topo.classList.contains("topo--menu"); }
+  function menuAberto(){ return barra.classList.contains("barra--menu"); }
   function rotularMenu(){ botaoMenu.setAttribute("aria-label", t(menuAberto() ? "menuFechar" : "menuAbrir")); }
   function menu(abrir){
-    topo.classList.toggle("topo--menu", abrir);
+    barra.classList.toggle("barra--menu", abrir);
     botaoMenu.setAttribute("aria-expanded", String(abrir));
     rotularMenu();
   }
@@ -111,62 +125,29 @@
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["inicio", "projetos", "sobre", "competencias", "contacto"].forEach(function(id){
+    ["inicio", "projetos", "sobre", "contacto"].forEach(function(id){
       var s = document.getElementById(id);
       if (s) espiao.observe(s);
     });
   }
 
 
-  /* ---------- REVELAR AO FAZER SCROLL ---------- */
-  var revelaveis = document.querySelectorAll(".revela");
-  if ("IntersectionObserver" in window && !semMovimento.matches){
-    var revelar = new IntersectionObserver(function(entradas){
-      entradas.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add("visto"); revelar.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .06 });
-    revelaveis.forEach(function(el){ revelar.observe(el); });
-  } else {
-    revelaveis.forEach(function(el){ el.classList.add("visto"); });
-  }
-
-
-  /* ---------- FICHA DA ABERTURA ---------- */
-  /* a ficha em C inclina-se para o cursor */
-  (function(){
-    var ficha = document.querySelector(".ficha"), hero = document.querySelector(".hero");
-    if (!ficha || !comRato.matches || semMovimento.matches) return;
-    hero.addEventListener("pointermove", function(e){
-      if (innerWidth <= 1080) return;
-      var r = ficha.getBoundingClientRect();
-      var px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-      var py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
-      ficha.style.setProperty("--ry", (-9 + px * 7).toFixed(2) + "deg");
-      ficha.style.setProperty("--rx", (4 - py * 5).toFixed(2) + "deg");
-    });
-    hero.addEventListener("pointerleave", function(){
-      ficha.style.removeProperty("--ry"); ficha.style.removeProperty("--rx");
-    });
-  })();
-
-
   /* ---------- VÍDEOS DOS PROJETOS ----------
-     Com rato: tocam ao passar o cursor (ou ao receber foco pelo
-     teclado) e param ao sair. Em ecrãs táteis: tocam quando o
-     projeto está à vista. Só se descarregam quando fazem falta. */
+     Com rato: tocam ao passar o cursor (ou com o foco do teclado) e
+     param ao sair. Em ecrãs táteis: tocam quando estão à vista. Só se
+     descarregam quando fazem falta. */
   function carregar(v){
     if (!v.getAttribute("src") && v.getAttribute("data-src")) v.src = v.getAttribute("data-src");
   }
   var grupos = Array.prototype.slice.call(document.querySelectorAll("[data-video-grupo]")).map(function(g){
     var videos = Array.prototype.slice.call(g.querySelectorAll("video[data-src]"));
-    var principal = videos[0], barra = g.querySelector(".media__progresso");
+    var principal = videos[0], barraP = g.querySelector(".media__progresso");
     var aTocar = false, pedido = null;
 
     function progresso(){
       pedido = null;
       if (!aTocar) return;
-      if (principal.duration) barra.style.setProperty("--p", (principal.currentTime / principal.duration).toFixed(4));
+      if (principal.duration && barraP) barraP.style.setProperty("--p", (principal.currentTime / principal.duration).toFixed(4));
       pedido = requestAnimationFrame(progresso);
     }
     principal.addEventListener("playing", function(){ if (aTocar) g.classList.add("com-imagem"); });
@@ -198,8 +179,7 @@
     return { el: g, videos: videos, parar: parar };
   });
 
-  /* quando o projeto se aproxima, pede-se só o início dos vídeos,
-     para o primeiro passar do cursor ser imediato */
+  /* quando o projeto se aproxima, pede-se só o início dos vídeos */
   if (comRato.matches && !poupar && "IntersectionObserver" in window){
     var aquecer = new IntersectionObserver(function(entradas){
       entradas.forEach(function(e){
@@ -217,40 +197,6 @@
     if (document.hidden) grupos.forEach(function(gr){ gr.parar(); });
   });
 
-  /* etiqueta que segue o cursor por cima dos vídeos */
-  (function(){
-    var etiqueta = document.querySelector(".cursor-etiqueta");
-    if (!etiqueta || !comRato.matches) return;
-    var texto = etiqueta.querySelector("span"), icone = etiqueta.querySelector("use");
-    var pos = { x: 0, y: 0 }, alvo = { x: 0, y: 0 }, ativo = false, pedido = null;
-    function quadro(){
-      pedido = null;
-      var k = semMovimento.matches ? 1 : .24;
-      pos.x += (alvo.x - pos.x) * k; pos.y += (alvo.y - pos.y) * k;
-      etiqueta.style.transform = "translate3d(" + (pos.x + 16).toFixed(1) + "px," + (pos.y + 18).toFixed(1) + "px,0)";
-      if (ativo || Math.abs(alvo.x - pos.x) > .4 || Math.abs(alvo.y - pos.y) > .4) pedido = requestAnimationFrame(quadro);
-    }
-    document.querySelectorAll("[data-cursor]").forEach(function(el){
-      el.addEventListener("pointerenter", function(e){
-        if (e.pointerType !== "mouse") return;
-        texto.textContent = el.getAttribute("data-cursor");
-        icone.setAttribute("href", el.hasAttribute("data-abrir") ? "#i-play" : "#i-seta");
-        pos.x = alvo.x = e.clientX; pos.y = alvo.y = e.clientY;
-        ativo = true;
-        etiqueta.classList.add("cursor-etiqueta--visivel");
-        if (!pedido) pedido = requestAnimationFrame(quadro);
-      });
-      el.addEventListener("pointermove", function(e){
-        alvo.x = e.clientX; alvo.y = e.clientY;
-        if (!pedido) pedido = requestAnimationFrame(quadro);
-      });
-      el.addEventListener("pointerleave", function(){
-        ativo = false;
-        etiqueta.classList.remove("cursor-etiqueta--visivel");
-      });
-    });
-  })();
-
 
   /* ---------- CASOS DE ESTUDO (<dialog>) ---------- */
   var IDS_CASOS = ["caso-plastic", "caso-pvz"];
@@ -260,6 +206,7 @@
     opcoes = opcoes || {};
     if (!d || d.open) return;
     grupos.forEach(function(gr){ gr.parar(); });
+    document.dispatchEvent(new CustomEvent("caso-aberto"));
     var videos = d.querySelectorAll("video[data-src]");
     videos.forEach(function(v){ if (v.preload === "none") v.preload = "metadata"; carregar(v); });
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
@@ -323,45 +270,6 @@
   });
 
 
-  /* ---------- OUTROS PROJETOS (acordeão) ---------- */
-  document.querySelectorAll(".item__cabeca").forEach(function(b){
-    b.addEventListener("click", function(){
-      var abrir = b.getAttribute("aria-expanded") !== "true";
-      var corpo = document.getElementById(b.getAttribute("aria-controls"));
-      b.setAttribute("aria-expanded", String(abrir));
-      b.closest(".item").classList.toggle("item--aberto", abrir);
-      if (abrir) corpo.removeAttribute("inert"); else corpo.setAttribute("inert", "");
-    });
-  });
-
-
-  /* ---------- COMPETÊNCIAS: onde foram usadas ---------- */
-  var chips = document.querySelectorAll("button.chip");
-  function encaixarDica(chip){
-    var dica = chip.querySelector(".chip__dica");
-    if (!dica) return;
-    dica.style.setProperty("--dx", "0px");
-    var r = dica.getBoundingClientRect(), margem = 12, dx = 0;
-    if (r.left < margem) dx = margem - r.left;
-    else if (r.right > innerWidth - margem) dx = innerWidth - margem - r.right;
-    dica.style.setProperty("--dx", dx.toFixed(0) + "px");
-  }
-  function fecharChips(excecao){
-    chips.forEach(function(c){ if (c !== excecao) c.classList.remove("chip--ativo"); });
-  }
-  chips.forEach(function(c){
-    c.addEventListener("pointerenter", function(){ encaixarDica(c); });
-    c.addEventListener("focus", function(){ encaixarDica(c); });
-    c.addEventListener("click", function(){
-      var ja = c.classList.contains("chip--ativo");
-      fecharChips(c);
-      if (!ja) encaixarDica(c);
-      c.classList.toggle("chip--ativo", !ja);
-    });
-  });
-  document.addEventListener("click", function(e){ if (!e.target.closest(".chip")) fecharChips(null); });
-
-
   /* ---------- COPIAR O EMAIL ---------- */
   var aviso = document.querySelector(".aviso"), esperaAviso;
   function avisar(msg){
@@ -395,31 +303,18 @@
   });
 
 
-  /* ---------- RELÓGIO DE VILA DO CONDE ---------- */
-  var relogioEl = document.querySelector("[data-relogio]");
-  function relogio(){
-    if (!relogioEl) return;
-    try {
-      var agora = new Date();
-      relogioEl.textContent = new Intl.DateTimeFormat(lingua() === "en" ? "en-GB" : "pt-PT",
-        { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" }).format(agora);
-      relogioEl.setAttribute("datetime", agora.toISOString());
-    } catch(e){}
-  }
-  relogio();
-  setInterval(relogio, 20000);
 
 
   /* ---------- arranque ---------- */
-  rotularTema();
+  aplicarTema(raiz.getAttribute("data-tema") === "escuro" ? "escuro" : "claro", false);
   rotularMenu();
 
   /* para quem abre a consola */
   try {
     var en = lingua() === "en";
-    console.log("%c" + (en ? "Hi there 👋" : "Olá 👋"), "font:600 22px system-ui;color:#0B7A72");
+    console.log("%c" + (en ? "Hi there." : "Olá."), "font:800 22px system-ui;color:#C2410C");
     console.log(en
-      ? "If you're reading this, we'll probably get along. This site is built with HTML, CSS and JavaScript, with no frameworks and no build step.\n→ tomas.r.ferreira@hotmail.com"
-      : "Se está a ler isto, é provável que nos entendamos. Este site é feito em HTML, CSS e JavaScript, sem frameworks nem compilação.\n→ tomas.r.ferreira@hotmail.com");
+      ? "This site is plain HTML, CSS and JavaScript, with no frameworks and no build step. The code is at github.com/tomasrferreira/tomasrferreira.github.io, and the waves game is in assets/js/03-brinquedos.js.\n→ tomas.r.ferreira@hotmail.com"
+      : "Este site é HTML, CSS e JavaScript, sem frameworks nem compilação. O código está em github.com/tomasrferreira/tomasrferreira.github.io, e o jogo das rondas em assets/js/03-brinquedos.js.\n→ tomas.r.ferreira@hotmail.com");
   } catch(e){}
 })();

@@ -2,123 +2,126 @@
    01 TOKENS
    Todas as cores, tipos e medidas do site. Os valores
    hexadecimais vivem só aqui.
+
+   Desenho de 2026-12-15 («interativo e brincalhão»), afinado no
+   mesmo dia depois da revisão:
+   - branco e tinta, e um só laranja, guardado para o que se pode
+     clicar ou mexer (e para o que mexe por causa disso: a linha de
+     código acesa, o caminho dos voos);
+   - um só feitio de caixa: traço de 2 px a tinta, sem sombras
+     difusas; a sombra dura laranja só aparece ao passar o rato;
+   - cinco tamanhos de letra, mais o título da abertura (o código
+     encolhe no telemóvel para as linhas caberem inteiras, e as
+     etiquetas da planta, que é um desenho, têm o seu tamanho);
+   - Gabarito nos títulos, Hanken Grotesk no texto e Fragment Mono
+     só no código e nos dados (códigos, endereços, nomes de ficheiro).
    ============================================================ */
 
 :root{
-  /* ---- tema claro (por omissão) ---- */
-  --fundo:#F4F3EE;
-  --fundo-2:#ECEAE3;
-  --superficie:#FBFAF7;
-  --tinta:#10161E;
-  --tinta-2:#4A5462;
-  --tinta-3:#7C8592;
-  --linha:rgba(16,22,30,.11);
-  --linha-forte:rgba(16,22,30,.22);
-  --acento:#0B7A72;
-  --acento-forte:#075F58;
-  --acento-suave:rgba(11,122,114,.10);
+  /* ---- claro (por omissão) ---- */
+  --fundo:#FFFFFF;
+  --fundo-2:#F4F3F0;
+  --superficie:#FFFFFF;
+  --tinta:#141413;
+  --tinta-2:#5C5B57;
+  --tinta-3:#6F6E68;          /* 5:1 sobre branco: chega para letra pequena */
+  --linha:#E5E3DE;
+  --linha-forte:#CFCCC4;
+  --acento:#FF5A1F;           /* só no que se clica ou mexe */
+  --acento-texto:#C2410C;     /* letra laranja em fundo claro (contraste) */
+  --acento-suave:rgba(255,90,31,.12);
   --acento-txt:#FFFFFF;
-  --vivo:#1FA35B;
-  --vivo-anel:rgba(31,163,91,.35);
-  --sombra:0 1px 2px rgba(16,22,30,.05),0 10px 30px -12px rgba(16,22,30,.18);
-  --sombra-grande:0 40px 80px -30px rgba(16,22,30,.45);
-  --veu:rgba(8,10,14,.6);
+  --veu:rgba(12,12,11,.62);
 
-  /* ---- ficha de código (sempre escura) ---- */
-  --codigo-fundo:#0E131A;
-  --codigo-barra:#151B24;
-  --codigo-borda:rgba(255,255,255,.07);
-  --codigo-txt:#D6DCE4;
-  --codigo-dim:#5F6B7B;
-  --codigo-k:#F38BA8;
-  --codigo-t:#7DD3FC;
-  --codigo-p:#B4BEFE;
-  --codigo-s:#A6E3A1;
-  --codigo-n:#FAB387;
-  --codigo-m:#5EEAD4;
+  /* o relvado das rondas */
+  --relva-a:#8CCB5E;
+  --relva-b:#7FC152;
+  --casa:#EFE8DA;
+  --zombie:#7E8F79;
+  --zombie-cabeca:#A3B39C;
+  --zombie-olho:#191919;
+  --cone:#F28B2C;
+  --vara:#8B5A2B;
+  --corta:#E2381B;
+  --corta-roda:#222222;
 
-  /* ---- molduras (browser, janela, telemóvel) ---- */
+  /* o barco do conversor de SVG */
+  --svg-sol:#F3C21B;
+  --svg-nuvem:#D5DFE8;
+  --svg-mar:#2F6DB5;
+  --svg-casco:#2B2622;
+  --svg-vela:#D23A2F;
+  --svg-onda:#D9E9F7;
+  --branco:#FFFFFF;           /* letra sobre os desenhos (faixa das rondas, camarote escolhido) */
+
+  /* planta do Plastic (as cores do próprio site) */
+  --pl-cafe:#2B1F18;
+  --pl-cafe-2:#3A2B22;
+  --pl-bege:#D0C6B5;
+  --pl-bordo:#7C2032;
+  --pl-linha:rgba(208,198,181,.28);
+
+  /* molduras dos vídeos */
   --janela:#1A1E25;
   --janela-barra:#252A32;
-  --janela-txt:rgba(255,255,255,.62);
-  --janela-campo:rgba(255,255,255,.07);
+  --janela-txt:rgba(255,255,255,.66);
   --telemovel:#0B0B0D;
-  --luz-1:#FF5F57;
-  --luz-2:#FEBC2E;
-  --luz-3:#28C840;
-  --sombra-moldura:0 30px 60px -18px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);
-  --vidro:rgba(0,0,0,.45);
-  --vidro-borda:rgba(255,255,255,.1);
-  --vidro-txt:#FFFFFF;
-
-  /* ---- mundo Plastic Dining Club (cores do próprio site) ---- */
-  --pl-cafe:#2B1F18;
-  --pl-bege:#D0C6B5;
-  --pl-brilho:rgba(124,32,50,.62);
-  --pl-luz:rgba(208,198,181,.16);
-
-  /* ---- mundo Plants vs. Zombies ---- */
-  --pvz-1:#10301B;
-  --pvz-2:#133A20;
-  --pvz-brilho:rgba(245,200,66,.16);
-  --pvz-sol:#F5C842;
-  --pvz-sol-brilho:rgba(245,200,66,.6);
-  --pvz-txt:rgba(255,255,255,.88);
-  --pvz-txt-2:rgba(255,255,255,.5);
-  --pvz-chip:rgba(0,0,0,.3);
-  --pvz-chip-borda:rgba(255,255,255,.09);
-  --pvz-led:rgba(255,255,255,.22);
 
   /* ---- tipos ---- */
-  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --display:"Gabarito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"Fragment Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  /* a escala: cinco tamanhos e o título da abertura */
+  --letra-1:14px;                          /* etiquetas, legendas, código */
+  --letra-2:17px;                          /* texto */
+  --letra-3:21px;                          /* texto de entrada e títulos pequenos */
+  --letra-4:clamp(26px,3vw,42px);          /* nomes dos projetos e títulos de bloco */
+  --letra-5:clamp(36px,5.4vw,72px);        /* títulos das secções e o email */
+  --letra-capa:clamp(54px,7.4vw,108px);    /* só o título da abertura */
 
   /* ---- medidas ---- */
-  --max:1200px;
-  --margem:clamp(16px,4vw,32px);
-  --topo-alt:64px;
-  --seccao-folga:clamp(96px,13vw,168px);  /* espaço em cima e em baixo de cada secção */
-  --salto:40px;          /* ao saltar para uma secção: distância entre a barra do topo e o rótulo */
-  --raio:14px;
-  --raio-grande:22px;
+  --max:1240px;
+  --margem:clamp(18px,4vw,48px);
+  --topo-alt:68px;
+  --seccao-folga:clamp(84px,11vw,150px);
+  --salto:28px;
+  --raio:6px;
+  --raio-grande:10px;
   --ease:cubic-bezier(.2,.7,.2,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
 
   color-scheme:light;
 }
 
-/* ---- tema escuro ---- */
+/* ---- escuro ---- */
 :root[data-tema="escuro"]{
-  --fundo:#0B0E12;
-  --fundo-2:#10141A;
-  --superficie:#141920;
-  --tinta:#ECEFF3;
-  --tinta-2:#A7B0BC;
-  --tinta-3:#6F7884;
-  --linha:rgba(236,239,243,.09);
-  --linha-forte:rgba(236,239,243,.2);
-  --acento:#3CCDB9;
-  --acento-forte:#73E2D3;
-  --acento-suave:rgba(60,205,185,.12);
-  --acento-txt:#06201D;
-  --vivo:#34D17A;
-  --vivo-anel:rgba(52,209,122,.35);
-  --sombra:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
-  --sombra-grande:0 40px 90px -30px rgba(0,0,0,.85);
+  --fundo:#0F0F0E;
+  --fundo-2:#181816;
+  --superficie:#161614;
+  --tinta:#F1F0EC;
+  --tinta-2:#A6A59F;
+  --tinta-3:#8E8D87;
+  --linha:#2C2B28;
+  --linha-forte:#4A4944;
+  --acento:#FF6B35;
+  --acento-texto:#FF8A5C;
+  --acento-suave:rgba(255,107,53,.16);
+  --acento-txt:#140803;
+  --relva-a:#447A2F;
+  --relva-b:#3C6E29;
+  --casa:#2B2722;
   color-scheme:dark;
 }
 
 /* sem JavaScript, segue a preferência do sistema */
 @media (prefers-color-scheme:dark){
   :root:not([data-tema]){
-    --fundo:#0B0E12;--fundo-2:#10141A;--superficie:#141920;
-    --tinta:#ECEFF3;--tinta-2:#A7B0BC;--tinta-3:#6F7884;
-    --linha:rgba(236,239,243,.09);--linha-forte:rgba(236,239,243,.2);
-    --acento:#3CCDB9;--acento-forte:#73E2D3;--acento-suave:rgba(60,205,185,.12);--acento-txt:#06201D;
-    --vivo:#34D17A;--vivo-anel:rgba(52,209,122,.35);
-    --sombra:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
-    --sombra-grande:0 40px 90px -30px rgba(0,0,0,.85);
+    --fundo:#0F0F0E;--fundo-2:#181816;--superficie:#161614;
+    --tinta:#F1F0EC;--tinta-2:#A6A59F;--tinta-3:#8E8D87;
+    --linha:#2C2B28;--linha-forte:#4A4944;
+    --acento:#FF6B35;--acento-texto:#FF8A5C;--acento-suave:rgba(255,107,53,.16);--acento-txt:#140803;
+    --relva-a:#447A2F;--relva-b:#3C6E29;--casa:#2B2722;
     color-scheme:dark;
   }
 }

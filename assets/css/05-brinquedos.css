@@ -1,0 +1,127 @@
+/* ============================================================
+   05 BRINQUEDOS
+   As peças que funcionam dentro da página: a planta dos
+   camarotes do Plastic, as rondas do PvZ, a pesquisa da rede de
+   voos e o conversor de SVG. Lógica em assets/js/03-brinquedos.js.
+   ============================================================ */
+
+/* ---------- planta do Plastic (com as cores do próprio site) ----------
+   É um desenho: as etiquetas têm o seu tamanho, fora da escala. */
+.planta{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.planta > *{min-width:0}
+.planta__sala{
+  position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:56px 56px 30px 1fr 40px;
+  gap:8px;min-height:340px;padding:14px;border-radius:var(--raio-grande);background:var(--pl-cafe);color:var(--pl-bege);
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+/* a área VIP: o fundo e as laterais, até à linha tracejada */
+.planta__sala::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:130px;border-radius:7px;
+  background:var(--pl-cafe-2);border-bottom:1.5px dashed var(--pl-linha)}
+.planta__sala > *{position:relative}
+.cam{display:grid;place-items:center;border:1.5px solid var(--pl-linha);border-radius:6px;background:transparent;color:var(--pl-bege);
+  font-size:13px;font-weight:700;letter-spacing:.06em;transition:background-color .2s,border-color .2s,color .2s}
+.cam:hover{border-color:var(--pl-bege)}
+.cam[aria-pressed="true"]{background:var(--pl-bordo);border-color:var(--pl-bege);color:var(--branco)}
+.cam--C4{grid-area:1/1/2/3}.cam--C5{grid-area:1/3/2/5;margin-inline:14%}.cam--C3{grid-area:1/5/2/7}
+.cam--C2{grid-area:2/1/3/3}.cam--C1{grid-area:2/5/3/7}
+.planta__vip{grid-area:2/3/3/5;display:grid;place-items:center;font-size:11px;opacity:.6}
+.planta__dj{grid-area:3/3/4/5;z-index:1;display:grid;place-items:center;border-radius:0 0 6px 6px;background:var(--pl-cafe-2);border:1.5px solid var(--pl-linha);border-top:0;margin-inline:12%;font-size:11px}
+.planta__pista{grid-area:3/1/5/7;padding-top:30px;display:grid;place-items:center;border-radius:6px;opacity:.7;
+  background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(208,198,181,.06) 12px 24px)}
+.planta__bar{grid-area:5/1/6/5;display:grid;place-items:center;border-radius:6px;background:rgba(208,198,181,.12)}
+.planta__entrada{grid-area:5/5/6/7;display:grid;place-items:center;border:1.5px dashed var(--pl-linha);border-radius:6px}
+
+.planta__info{display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.planta__nome{font-family:var(--display);font-weight:800;font-size:var(--letra-3);line-height:1.05;letter-spacing:-.025em}
+.planta__cap{margin-top:4px}
+.planta__min{font-size:var(--letra-1);color:var(--tinta-2)}
+.planta__msg{margin-top:auto;padding:14px 16px;border-radius:12px 12px 12px 3px;background:var(--fundo-2);font-size:var(--letra-1);line-height:1.5}
+.planta__msg span{display:block;margin-bottom:4px;color:var(--tinta-2)}
+
+/* ---------- rondas do PvZ ---------- */
+.rondas{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.rondas > *{min-width:0}
+.relvado{position:relative;border:2px solid var(--tinta);border-radius:var(--raio-grande);overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;--casa-larg:56px}
+.relvado:focus-visible{outline-offset:4px}
+.relvado__linha{position:relative;height:72px;background:repeating-linear-gradient(90deg,var(--relva-a) 0 68px,var(--relva-b) 68px 136px)}
+.relvado__linha:nth-child(even){background-position:68px 0}
+.casa{position:absolute;inset:0 auto 0 0;width:var(--casa-larg);z-index:2;background:var(--casa);border-right:2px dashed rgba(0,0,0,.22)}
+.corta{position:absolute;left:11px;top:50%;width:34px;height:24px;translate:0 -50%;z-index:3;border-radius:5px;background:var(--corta);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.corta::before{content:"";position:absolute;left:4px;right:4px;bottom:-5px;height:6px;background:repeating-linear-gradient(90deg,var(--corta-roda) 0 6px,transparent 6px 10px)}
+.corta--usado{opacity:0;transition:opacity .3s}
+
+.zombie{position:absolute;left:0;top:50%;width:30px;height:52px;translate:0 -54%;z-index:4;cursor:pointer;will-change:transform}
+.zombie__corpo{position:absolute;inset:14px 3px 0;border-radius:9px 9px 4px 4px;background:var(--zombie);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.zombie__cabeca{position:absolute;left:4px;right:4px;top:2px;height:20px;border-radius:50%;background:var(--zombie-cabeca)}
+.zombie__cabeca::before,.zombie__cabeca::after{content:"";position:absolute;top:7px;width:4px;height:4px;border-radius:50%;background:var(--zombie-olho)}
+.zombie__cabeca::before{left:5px}.zombie__cabeca::after{right:5px}
+.zombie--cone::before{content:"";position:absolute;left:50%;top:-14px;translate:-50% 0;z-index:1;
+  border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:20px solid var(--cone)}
+.zombie--vara::after{content:"";position:absolute;left:-10px;top:4px;width:5px;height:56px;background:var(--vara);rotate:-18deg;border-radius:2px}
+.zombie:hover .zombie__corpo{filter:brightness(.9)}
+.zombie--caido{animation:cai .35s forwards;pointer-events:none}
+@keyframes cai{to{opacity:0;rotate:-80deg;translate:-6px -20%}}
+
+.faixa{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:0 24px;pointer-events:none;text-align:center}
+.faixa span{font-family:var(--display);font-weight:900;font-size:var(--letra-4);line-height:1;letter-spacing:-.02em;color:var(--branco);
+  text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;scale:.92;transition:opacity .25s,scale .25s}
+.faixa--ve span{opacity:1;scale:1}
+
+.rondas__comandos{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:var(--letra-1)}
+.rondas__placar{margin-left:auto;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.rondas__placar b{color:var(--tinta)}
+.rondas__ajuda{margin-top:10px;font-size:var(--letra-1);color:var(--tinta-2)}
+
+/* ---------- o código ao lado das peças ----------
+   Só a tinta; as linhas que estão a correr acendem-se a laranja. */
+.tabela-codigo{border:2px solid var(--tinta);border-radius:var(--raio-grande);background:var(--superficie);padding:16px 0 14px;
+  font-family:var(--mono);font-size:var(--letra-1);line-height:1.9;overflow-x:auto;transition:background-color .35s var(--ease)}
+.tabela-codigo code{display:block;min-width:max-content}
+.tabela-codigo .l{display:block;white-space:pre;padding:0 16px;transition:background-color .2s,box-shadow .2s}
+.tabela-codigo .l--agora{background:var(--acento-suave);box-shadow:inset 3px 0 0 var(--acento)}
+.tabela-codigo__nota{display:block;margin-top:8px;padding:0 16px;font-family:var(--sans);font-size:var(--letra-1);line-height:1.45;color:var(--tinta-2);white-space:normal}
+
+/* ---------- a pesquisa da rede de voos ---------- */
+.voos{border:2px solid var(--tinta);border-radius:var(--raio-grande);background:var(--superficie);padding:10px 10px 14px;transition:background-color .35s var(--ease)}
+.voos svg{width:100%;height:auto;overflow:visible;stroke:none}
+.voos__rota{fill:none;stroke:var(--linha-forte);stroke-width:1.6;transition:stroke .2s,stroke-width .2s}
+.voos__rota--a-ver{stroke:var(--tinta);stroke-width:2.6}             /* o voo que a pesquisa está a ver */
+.voos__rota--no-caminho{stroke:var(--acento);stroke-width:3.4}
+.voos__aero{cursor:pointer}
+.voos__alvo{fill:transparent;stroke:none}
+.voos__ponto{fill:var(--fundo);stroke:var(--tinta);stroke-width:2;transition:fill .2s,stroke .2s,stroke-width .2s}
+.voos__aero text{font-family:var(--mono);font-size:12px;fill:var(--tinta);pointer-events:none}
+.voos__aero:hover .voos__ponto{fill:var(--acento-suave)}
+.voos__aero:focus{outline:none}
+.voos__aero:focus-visible .voos__ponto{stroke:var(--acento);stroke-width:3.5}
+.voos__aero--visitado .voos__ponto{fill:var(--linha-forte)}          /* setVisited(true) */
+.voos__aero--atual .voos__ponto{stroke:var(--acento);stroke-width:3.4} /* u = q.front() */
+.voos__aero--no-caminho .voos__ponto{stroke:var(--acento);stroke-width:2.6}
+.voos__aero--origem .voos__ponto,.voos__aero--destino .voos__ponto{fill:var(--acento);stroke:var(--acento)}
+.voos__aero--origem text,.voos__aero--destino text{fill:var(--acento-txt)}
+.voos__nota{font-family:var(--sans);font-size:11px;fill:var(--tinta-3)}
+.voos__fila{min-height:1.6em;margin-top:6px;padding:0 4px;font-family:var(--mono);font-size:var(--letra-1);color:var(--tinta-2);white-space:pre-wrap}
+.voos__resposta{min-height:3.2em;margin-top:2px;padding:0 4px;font-size:var(--letra-1);line-height:1.5;color:var(--tinta-2)}
+.voos__resposta b{font-family:var(--mono);font-weight:400;color:var(--tinta)}
+
+/* ---------- conversor de SVG ---------- */
+.svg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.svg figure{margin:0}
+.svg__quadro{aspect-ratio:1;border-radius:var(--raio);background:var(--fundo-2);overflow:hidden;display:grid;place-items:center;
+  transition:background-color .35s var(--ease)}
+.svg__quadro svg,.svg__quadro canvas{width:100%;height:100%}
+.svg__quadro canvas{image-rendering:pixelated}
+.svg__original{stroke:none}
+.svg__original .d-nuvem{fill:var(--svg-nuvem)}
+.svg__original .d-sol{fill:var(--svg-sol)}
+.svg__original .d-mar{fill:var(--svg-mar)}
+.svg__original .d-casco{fill:var(--svg-casco)}
+.svg__original .d-mastro{stroke:var(--tinta);fill:none}
+.svg__original .d-vela{fill:var(--svg-vela)}
+.svg__original .d-onda{stroke:var(--svg-onda);fill:none}
+.svg figcaption{margin-top:6px;font-family:var(--mono);font-size:var(--letra-1);color:var(--tinta-2)}
+.svg__controlo{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:4px;font-size:var(--letra-1);font-weight:600}
+.svg__controlo input{flex:1;accent-color:var(--acento)}
+.svg__controlo output{min-width:7.5em;text-align:right;font-family:var(--mono);font-weight:400;color:var(--tinta)}
