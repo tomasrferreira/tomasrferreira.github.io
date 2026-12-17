@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="CV · Tomás Ferreira">Currículo · Tomás Ferreira</title>
+<!-- Página do CV: tomasrferreira.github.io/cv (o GitHub Pages serve o
+     cv.html sem a extensão). Existe para os links do CV terem imagem de
+     partilha (o LinkedIn não tira imagem de um PDF) e para se escolher a
+     língua. A imagem sai de ferramentas/partilha/partilha-cv.html e as
+     miniaturas do gerar.sh das fontes do CV. -->
+<meta name="description" content="O currículo de Tomás Ferreira, finalista de Engenharia Informática e Computação na FEUP: uma página, em português e em inglês (PDF)." data-en-content="Tomás Ferreira's CV, final-year Informatics and Computing Engineering student at FEUP: one page, in Portuguese and in English (PDF).">
+<meta name="author" content="Tomás Gonçalves Ribeiro Ferreira">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://tomasrferreira.github.io/cv">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomasrferreira.github.io/cv">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="CV · Tomás Ferreira">
+<meta property="og:description" content="Uma página, em português e em inglês (PDF).">
+<meta property="og:image" content="https://tomasrferreira.github.io/assets/img/partilha-cv.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CV de Tomás Ferreira: as primeiras páginas das versões em português e em inglês.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  /* antes de pintar: tema e idioma guardados, como no portefólio */
+  (function(){
+    var r = document.documentElement, t = null, l = null;
+    r.classList.remove("no-js"); r.classList.add("js");
+    try { t = localStorage.getItem("tf-tema"); l = localStorage.getItem("tf-idioma"); } catch(e){}
+    if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    r.setAttribute("data-tema", t);
+    if (!l) l = /^pt\b/i.test(navigator.language || "pt") ? "pt" : "en";
+    r.setAttribute("data-idioma", l);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/01-tokens.css">
+<link rel="stylesheet" href="assets/css/02-base.css">
+<link rel="stylesheet" href="assets/css/09-cv.css">
+<script src="assets/js/01-idioma.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+</svg>
+
+<header class="cv-topo contentor">
+  <a class="cv-topo__eu" href="./" aria-label="Tomás Ferreira, ir para o portefólio" data-en-aria-label="Tomás Ferreira, go to the portfolio">tomás ferreira</a>
+  <div class="cv-topo__idioma" role="group" aria-label="Idioma" data-en-aria-label="Language">
+    <button type="button" data-idioma="pt" aria-pressed="true">PT</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="cv contentor">
+  <h1 data-en="CV">Currículo</h1>
+  <p class="cv__texto" data-en="One page, in Portuguese and in English. Pick one to open the PDF.">Uma página, em português e em inglês. Escolha uma para abrir o PDF.</p>
+
+  <ul class="cv__folhas">
+    <li>
+      <a class="folha" href="assets/cv/CV_Tomas_Ferreira_PT.pdf">
+        <span class="folha__papel"><img src="assets/cv/CV_Tomas_Ferreira_PT.jpg" width="876" height="1240" alt="Primeira página do CV em português" data-en-alt="First page of the CV in Portuguese"></span>
+        <span class="folha__nome"><span data-en="Portuguese">Português</span><svg><use href="#i-abrir"/></svg></span>
+        <small>PDF · 325 KB</small>
+      </a>
+    </li>
+    <li>
+      <a class="folha" href="assets/cv/CV_Tomas_Ferreira_EN.pdf">
+        <span class="folha__papel"><img src="assets/cv/CV_Tomas_Ferreira_EN.jpg" width="876" height="1240" alt="Primeira página do CV em inglês" data-en-alt="First page of the CV in English"></span>
+        <span class="folha__nome"><span data-en="English">Inglês</span><svg><use href="#i-abrir"/></svg></span>
+        <small>PDF · 300 KB</small>
+      </a>
+    </li>
+  </ul>
+
+  <p class="cv__voltar"><a href="./" data-en="See the projects in the portfolio">Ver os projetos no portefólio</a></p>
+</main>
+
+<script>
+  /* PT | EN: muda a página e guarda a escolha, como no portefólio */
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll(".cv-topo__idioma button").forEach(function(b){
+      b.addEventListener("click", function(){ window.idioma.mudar(b.getAttribute("data-idioma"), true); });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* ============================================================
+   09 PÁGINA DO CV (cv.html)
+   Só a página tomasrferreira.github.io/cv: o nome, o PT | EN e as
+   duas folhas. O feitio é o do portefólio: traço de 2 px a tinta e a
+   sombra dura laranja só ao passar o rato (como nos projetos).
+   ============================================================ */
+
+.cv-topo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--topo-alt)}
+.cv-topo__eu{font-family:var(--display);font-weight:800;font-size:var(--letra-3);letter-spacing:-.02em;white-space:nowrap;transition:color .2s}
+.cv-topo__eu:hover{color:var(--acento-texto)}
+.cv-topo__idioma{display:inline-flex;border:2px solid var(--tinta);border-radius:var(--raio);overflow:hidden}
+.cv-topo__idioma button{padding:3px 9px;border:0;background:transparent;font:inherit;font-size:var(--letra-1);font-weight:600;
+  color:var(--tinta-2);cursor:pointer;transition:background-color .2s,color .2s}
+.cv-topo__idioma button:hover{color:var(--tinta)}
+.cv-topo__idioma button[aria-pressed="true"]{background:var(--tinta);color:var(--fundo)}
+
+.cv{padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(56px,8vw,110px)}
+.cv h1{font-family:var(--display);font-weight:800;font-size:var(--letra-5);line-height:1;letter-spacing:-.035em}
+.cv__texto{margin-top:16px;max-width:34em;font-size:var(--letra-3);line-height:1.5;color:var(--tinta-2)}
+
+.cv__folhas{margin-top:clamp(28px,4vw,48px);max-width:760px;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,4vw,48px)}
+.folha{display:flex;flex-direction:column;gap:2px}
+.folha__papel{display:block;border:2px solid var(--tinta);border-radius:var(--raio-grande);overflow:hidden;
+  background:var(--branco);transition:box-shadow .2s var(--ease)}
+.folha__papel img{width:100%;height:auto}
+.folha__nome{display:flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;transition:color .2s}
+.folha__nome svg{width:14px;height:14px;transition:translate .2s var(--ease-out)}
+.folha small{font-family:var(--mono);font-size:var(--letra-1);color:var(--tinta-2)}
+.folha:hover .folha__papel,.folha:focus-visible .folha__papel{box-shadow:6px 6px 0 var(--acento)}
+.folha:hover .folha__nome{color:var(--acento-texto)}
+.folha:hover .folha__nome svg{translate:2px -2px}
+
+.cv__voltar{margin-top:44px}
+.cv__voltar a{font-weight:600;border-bottom:2px solid var(--acento);transition:color .2s}
+.cv__voltar a:hover{color:var(--acento-texto)}
+
+@media (prefers-reduced-motion:reduce){
+  .folha__papel,.folha__nome,.folha__nome svg{transition:none}
+}
