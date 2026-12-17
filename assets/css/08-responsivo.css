@@ -30,6 +30,7 @@
   .trabalho--quickbid{grid-template-columns:minmax(0,1fr)}
   .trabalho--quickbid .trabalho__peca{max-width:720px}
   .sobre{grid-template-columns:minmax(0,1fr)}
+  .sobre__texto{position:static}
   .contactos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contactos li:nth-child(3) a{padding-left:0;border-left:0}
   .ficha-tecnica{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -99,7 +100,6 @@
   .cam{font-size:11px}
   .planta__vip,.planta__dj{font-size:9px}
   .planta__pista{padding-top:26px}
-  .percurso li{grid-template-columns:96px minmax(0,1fr);gap:12px}
   .usos > div{grid-template-columns:minmax(0,1fr);gap:2px}
   .contactos{grid-template-columns:minmax(0,1fr)}
   .contactos li + li a{padding-left:0;border-left:0}

@@ -1,12 +1,14 @@
 /* ============================================================
    06 SECÇÕES
-   Sobre (texto, o que uso e onde, percurso), contacto, rodapé
+   Sobre (texto, o que uso e onde), contacto, rodapé
    e o aviso que aparece ao copiar o email.
    ============================================================ */
 
 /* ---- sobre: o texto e, ao lado, o que uso e onde ---- */
 .sobre{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
 .sobre > *{min-width:0}
+/* o texto é mais curto que a lista ao lado: fica parado enquanto a lista passa */
+.sobre__texto{position:sticky;top:calc(var(--topo-alt) + 32px)}
 .sobre__texto p{line-height:1.65;color:var(--tinta-2)}
 .sobre__texto p + p{margin-top:1em}
 .sobre__texto p:first-child{font-size:var(--letra-3);line-height:1.5;color:var(--tinta)}
@@ -17,12 +19,6 @@
 .usos dd{margin:0;color:var(--tinta-2)}
 .usos__nota{margin-top:14px;font-size:var(--letra-1);color:var(--tinta-2)}
 
-.sobre__bloco{margin-top:clamp(56px,7vw,88px)}
-.percurso{margin-top:22px;max-width:860px;list-style:none;border-top:2px solid var(--tinta)}
-.percurso li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--linha)}
-.percurso__ano{padding-top:1px;font-size:var(--letra-1);font-weight:600;color:var(--tinta-2);font-variant-numeric:tabular-nums}
-.percurso__o-que{font-weight:650}
-.percurso__onde{margin-top:2px;font-size:var(--letra-1);color:var(--tinta-2)}
 
 /* ---- contacto ---- */
 .contacto__texto{margin-top:20px;max-width:36em;font-size:var(--letra-3);line-height:1.5;color:var(--tinta-2)}

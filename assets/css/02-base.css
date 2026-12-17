@@ -34,6 +34,8 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* foco visível só com teclado */
 :focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:3px}
 :focus:not(:focus-visible){outline:none}
+/* secções que recebem o foco pelas ligações da página: sem contorno à volta de tudo */
+[tabindex="-1"]:focus{outline:none}
 
 .oculto{
   position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;

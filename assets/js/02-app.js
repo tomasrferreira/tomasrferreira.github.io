@@ -114,6 +114,34 @@
     if (e.key === "Escape" && menuAberto()){ menu(false); botaoMenu.focus(); }
   });
 
+  /* ---------- ENDEREÇO SEM «#» ----------
+     As ligações da própria página (barra, menu, «Saltar para o conteúdo»)
+     levam à secção sem pôr «#projetos» no endereço, e os casos de estudo
+     abrem sem «#caso-plastic»: o endereço fica sempre o do site (pedido do
+     Tomás a 2026-12-17). Os links antigos com «#» continuam a funcionar e
+     o «#» sai depois de a página carregar. Sem JavaScript, as ligações
+     funcionam com o «#» de sempre. */
+  function enderecoLimpo(){
+    if (!location.hash) return;
+    try { history.replaceState(history.state, "", location.pathname + location.search); } catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    var alvo = id && document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    var modo = semMovimento.matches ? "auto" : "smooth";
+    if (id === "inicio") window.scrollTo({ top: 0, behavior: modo });
+    else alvo.scrollIntoView({ block: "start", behavior: modo });
+    /* o próximo Tab continua a partir da secção, como com o «#» */
+    if (!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex", "-1");
+    alvo.focus({ preventScroll: true });
+    enderecoLimpo();
+  });
+
   /* secção atual realçada na navegação */
   var ligacoesNav = Array.prototype.slice.call(nav.querySelectorAll("a"));
   if ("IntersectionObserver" in window){
@@ -211,7 +239,6 @@
     videos.forEach(function(v){ if (v.preload === "none") v.preload = "metadata"; carregar(v); });
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
     d.querySelector(".caso__in").scrollTop = 0;
-    try { history.replaceState(null, "", "#" + id); } catch(e){}
 
     if (opcoes.tocar && videos[0]) tocarSemErro(videos[0]);
     else if (id === "caso-plastic" && !semMovimento.matches && !poupar) videos.forEach(tocarSemErro);
@@ -235,18 +262,18 @@
     d.querySelectorAll("[data-fechar]").forEach(function(b){ b.addEventListener("click", function(){ d.close(); }); });
     d.addEventListener("close", function(){
       d.querySelectorAll("video").forEach(function(v){ v.pause(); });
-      if (location.hash === "#" + d.id){
-        try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
-      }
     });
   });
-  /* ligação direta: …/#caso-pvz abre o caso */
+  /* links antigos: …/#caso-pvz abre o caso; …/#sobre vai à secção (o
+     browser trata disso). Depois, o «#» sai do endereço. */
   function casoDoEndereco(){
     var id = location.hash.slice(1);
     if (IDS_CASOS.indexOf(id) !== -1) abrirCaso(id);
   }
-  addEventListener("hashchange", casoDoEndereco);
+  addEventListener("hashchange", function(){ casoDoEndereco(); enderecoLimpo(); });
   casoDoEndereco();
+  if (document.readyState === "complete") setTimeout(enderecoLimpo, 0);
+  else addEventListener("load", function(){ setTimeout(enderecoLimpo, 0); });
 
   /* capítulos da demo completa */
   document.querySelectorAll("video[data-capitulos]").forEach(function(v){
